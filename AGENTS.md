@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Northline demo
+- Site is a fictional portfolio demo: every page keeps visible "concept/demo" labelling; no contact details, testimonials, bookings, payments or personal-data fields. Why: client requirement for an honest showcase.
+- Sample pricing lives only in src/lib/estimate.ts (tested in src/test/estimate.test.ts); pages read rates from it. Why: one source for displayed and calculated prices.
+- Project content is static in src/data/projects.ts; no backend. Why: demo interactions stay local to the browser.
