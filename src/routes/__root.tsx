@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
+import { MobileBar } from "@/components/site/mobile-bar";
 
 function NotFoundComponent() {
   return (
@@ -27,7 +28,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Go home
           </Link>
@@ -59,13 +60,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex items-center justify-center border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Go home
           </a>
@@ -83,11 +84,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Northline Construction — Concept Portfolio Demo" },
-      { name: "description", content: "Fictional construction brand demo: residential and commercial services, projects, estimate calculator." },
+      { title: "Northline Construction — Edmonton Builder" },
+      { name: "description", content: "Residential and commercial construction in Edmonton and area. A portfolio demo by Elite Digital Studio." },
       { name: "author", content: "Elite Digital Studio" },
-      { property: "og:title", content: "Northline Construction — Concept Portfolio Demo" },
-      { property: "og:description", content: "Fictional construction brand demo: residential and commercial services, projects, estimate calculator." },
+      { property: "og:title", content: "Northline Construction — Edmonton Builder" },
+      { property: "og:description", content: "Residential and commercial construction in Edmonton and area. A portfolio demo by Elite Digital Studio." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -99,7 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -131,14 +132,15 @@ function RootComponent() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-primary focus:px-4 focus:py-2 focus:font-bold focus:text-primary-foreground">
         Skip to content
       </a>
-      <div role="note" className="bg-primary px-4 py-1.5 text-center text-xs font-bold uppercase tracking-wider text-primary-foreground">
-        Fictional concept · Portfolio demo by Elite Digital Studio · Not a real company
+      <div role="note" className="bg-primary px-4 py-1.5 text-center text-xs font-semibold text-primary-foreground">
+        Portfolio demo by Elite Digital Studio. Northline Construction is not a real business; nothing is sent or stored.
       </div>
       <SiteHeader />
       <main id="main" className="min-h-[60vh]">
         <Outlet />
       </main>
       <SiteFooter />
+      <MobileBar />
     </QueryClientProvider>
   );
 }

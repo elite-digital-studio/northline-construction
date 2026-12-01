@@ -7,116 +7,190 @@ import addition from "@/assets/p-addition.jpg";
 
 export type Sector = "residential" | "commercial";
 
+export const projectFilters = [
+  { id: "all", label: "All" },
+  { id: "residential", label: "Residential" },
+  { id: "commercial", label: "Commercial" },
+  { id: "kitchens", label: "Kitchens" },
+  { id: "basements", label: "Basements" },
+  { id: "additions", label: "Additions" },
+  { id: "new-homes", label: "New homes" },
+  { id: "office", label: "Office" },
+  { id: "retail", label: "Retail" },
+  { id: "industrial", label: "Industrial" },
+] as const;
+
+export type ProjectFilter = (typeof projectFilters)[number]["id"];
+
 export interface Project {
   slug: string;
   title: string;
   sector: Sector;
+  /** Shown on cards, e.g. "Kitchen renovation". */
   type: string;
-  location: string;
-  year: number;
-  size: string;
-  duration: string;
-  budget: string;
+  /** Project-type filter chips this project appears under. */
+  tags: ProjectFilter[];
+  /** Project type preselected on /quote from "Start a project like this". */
+  quoteType: string;
+  neighbourhood: string;
+  weeks: number;
   image: string;
+  /** One-line scope for cards. */
   summary: string;
+  brief: string;
+  built: string;
   scope: string[];
-  challenge: string;
+  timeline: { phase: string; weeks: number }[];
 }
 
-// All projects are fictional concept work for a portfolio demo.
 export const projects: Project[] = [
   {
     slug: "ridgeline-residence",
     title: "Ridgeline Residence",
     sector: "residential",
-    type: "Custom home",
-    location: "Concept site, Ontario",
-    year: 2025,
-    size: "3,400 sq ft",
-    duration: "11 months",
-    budget: "CAD $1.6M–$1.9M (sample)",
+    type: "New home",
+    tags: ["new-homes"],
+    quoteType: "new-home",
+    neighbourhood: "Windermere, Edmonton",
+    weeks: 48,
     image: home,
-    summary: "A two-storey custom home with charcoal cladding, cedar accents and a high-performance envelope.",
-    scope: ["Site prep & foundations", "Wood-frame structure", "Exterior cladding & glazing", "Full interior finishing"],
-    challenge: "Sloped lot requiring stepped foundations and careful drainage planning.",
+    summary: "Two-storey custom home with charcoal cladding and cedar accents",
+    brief:
+      "The owners wanted a two-storey family home on a sloped lot, with a dark, low-maintenance exterior and a warm entry. The slope meant the foundation and drainage had to be planned before anything else.",
+    built:
+      "We stepped the foundation down the slope, framed the house in wood, wrapped it in charcoal cladding with cedar accents and finished the interior from drywall to trim.",
+    scope: ["Site prep and stepped foundations", "Wood-frame structure", "Exterior cladding and glazing", "Full interior finishing"],
+    timeline: [
+      { phase: "Site prep and foundations", weeks: 8 },
+      { phase: "Framing and roof", weeks: 10 },
+      { phase: "Exterior, windows and rough-ins", weeks: 12 },
+      { phase: "Interior finishing", weeks: 16 },
+      { phase: "Walkthrough and touch-ups", weeks: 2 },
+    ],
   },
   {
     slug: "maple-kitchen-renewal",
     title: "Maple Street Kitchen Renewal",
     sector: "residential",
-    type: "Renovation",
-    location: "Concept site, British Columbia",
-    year: 2024,
-    size: "320 sq ft",
-    duration: "9 weeks",
-    budget: "CAD $95K–$120K (sample)",
+    type: "Kitchen renovation",
+    tags: ["kitchens"],
+    quoteType: "kitchen",
+    neighbourhood: "Glenora, Edmonton",
+    weeks: 9,
     image: kitchen,
-    summary: "An open-concept kitchen with concrete counters, matte black fixtures and a relocated load-bearing wall.",
-    scope: ["Structural beam install", "Custom millwork", "Electrical & plumbing rough-in", "Finishes"],
-    challenge: "Opening a load-bearing wall while the family stayed in the home.",
+    summary: "Open-concept kitchen with concrete counters and a relocated bearing wall",
+    brief:
+      "A closed-off kitchen needed to open onto the dining room. The wall between them was load-bearing, and the family planned to stay in the house during the work.",
+    built:
+      "We installed a structural beam to replace the wall, then built an open kitchen with custom millwork, concrete counters and matte black fixtures. The work area was sealed off each day so the rest of the house stayed usable.",
+    scope: ["Structural beam install", "Custom millwork", "Electrical and plumbing rough-in", "Counters, tile and finishes"],
+    timeline: [
+      { phase: "Demolition and beam install", weeks: 2 },
+      { phase: "Electrical and plumbing rough-in", weeks: 2 },
+      { phase: "Millwork and counters", weeks: 3 },
+      { phase: "Finishes and walkthrough", weeks: 2 },
+    ],
   },
   {
     slug: "backyard-addition",
     title: "Lakeview Addition & Deck",
     sector: "residential",
-    type: "Addition",
-    location: "Concept site, Alberta",
-    year: 2024,
-    size: "650 sq ft + deck",
-    duration: "5 months",
-    budget: "CAD $280K–$340K (sample)",
+    type: "Addition and basement",
+    tags: ["additions", "basements"],
+    quoteType: "addition",
+    neighbourhood: "Sherwood Park",
+    weeks: 22,
     image: addition,
-    summary: "A rear family-room addition with a walkout basement and a wraparound composite deck.",
-    scope: ["Excavation & footings", "Framing & roofing", "Walkout basement", "Composite decking"],
-    challenge: "Tying a new roofline into an existing 1980s structure.",
+    summary: "Rear family-room addition with a walkout basement and wraparound deck",
+    brief:
+      "The home needed a family room and usable basement space opening onto the yard. The new roofline had to tie into a 1980s structure without looking added on.",
+    built:
+      "We excavated and poured new footings, framed a rear addition over a finished walkout basement, matched the existing roof pitch and wrapped the back of the house in a composite deck.",
+    scope: ["Excavation and footings", "Framing and roofing", "Finished walkout basement", "Composite decking"],
+    timeline: [
+      { phase: "Excavation and footings", weeks: 4 },
+      { phase: "Framing and roof tie-in", weeks: 6 },
+      { phase: "Basement and interior finishing", weeks: 9 },
+      { phase: "Deck and walkthrough", weeks: 3 },
+    ],
   },
   {
     slug: "eastport-distribution",
     title: "Eastport Distribution Fit-Out",
     sector: "commercial",
-    type: "Industrial",
-    location: "Concept site, Ontario",
-    year: 2025,
-    size: "48,000 sq ft",
-    duration: "7 months",
-    budget: "CAD $4.2M–$4.8M (sample)",
+    type: "Industrial fit-out",
+    tags: ["industrial"],
+    quoteType: "industrial",
+    neighbourhood: "Northwest Industrial, Edmonton",
+    weeks: 30,
     image: warehouse,
-    summary: "A warehouse interior fit-out with mezzanine offices, racking zones and new loading docks.",
-    scope: ["Structural steel mezzanine", "Dock levellers", "Fire protection upgrades", "Polished concrete"],
-    challenge: "Phased work so the tenant could begin partial operations early.",
+    summary: "Warehouse fit-out with mezzanine offices, racking zones and new loading docks",
+    brief:
+      "A distribution tenant needed offices, racking zones and more dock doors inside an empty warehouse shell, and wanted to start moving stock in before the work was finished.",
+    built:
+      "We built a structural steel mezzanine with offices above, added dock levellers, upgraded fire protection and polished the slab. The work was phased so one half of the floor could be handed over early.",
+    scope: ["Structural steel mezzanine", "Dock levellers", "Fire protection upgrades", "Polished concrete floor"],
+    timeline: [
+      { phase: "Steel mezzanine", weeks: 8 },
+      { phase: "Docks and fire protection", weeks: 9 },
+      { phase: "Offices and floor finishing", weeks: 11 },
+      { phase: "Walkthrough and handover", weeks: 2 },
+    ],
   },
   {
     slug: "kingsway-storefront",
     title: "Kingsway Storefront",
     sector: "commercial",
-    type: "Retail",
-    location: "Concept site, Manitoba",
-    year: 2023,
-    size: "5,200 sq ft",
-    duration: "4 months",
-    budget: "CAD $780K–$900K (sample)",
+    type: "Retail build-out",
+    tags: ["retail"],
+    quoteType: "retail",
+    neighbourhood: "Kingsway, Edmonton",
+    weeks: 17,
     image: retail,
-    summary: "A ground-floor retail conversion with a full-height curtain wall and accessible entry.",
-    scope: ["Facade replacement", "Accessible entrance", "Interior demolition & build-out", "Lighting design"],
-    challenge: "Night-time facade work on a busy street frontage.",
+    summary: "Ground-floor retail conversion with a full-height glass front and accessible entry",
+    brief:
+      "A ground-floor unit on a busy street was being converted to retail. It needed a new glass front, a step-free entrance and a clean interior shell ready for the tenant's fixtures.",
+    built:
+      "We replaced the facade with a full-height curtain wall, rebuilt the entrance to be accessible, stripped and rebuilt the interior and installed the lighting. Facade work was done at night to keep the sidewalk open during the day.",
+    scope: ["Facade replacement", "Accessible entrance", "Interior demolition and build-out", "Lighting"],
+    timeline: [
+      { phase: "Interior demolition", weeks: 3 },
+      { phase: "Facade and entrance", weeks: 6 },
+      { phase: "Interior build-out and lighting", weeks: 7 },
+      { phase: "Walkthrough and handover", weeks: 1 },
+    ],
   },
   {
     slug: "harbourline-offices",
     title: "Harbourline Offices",
     sector: "commercial",
-    type: "Office",
-    location: "Concept site, Nova Scotia",
-    year: 2025,
-    size: "14,500 sq ft",
-    duration: "6 months",
-    budget: "CAD $2.1M–$2.5M (sample)",
+    type: "Office fit-out",
+    tags: ["office"],
+    quoteType: "office",
+    neighbourhood: "Downtown Edmonton",
+    weeks: 26,
     image: office,
-    summary: "An open-plan office renovation with glass meeting rooms and an exposed charcoal ceiling.",
-    scope: ["Demolition", "Glazed partitions", "HVAC rebalancing", "Data & AV infrastructure"],
-    challenge: "Upgrading mechanical systems in an occupied multi-tenant building.",
+    summary: "Open-plan office renovation with glass meeting rooms and an exposed ceiling",
+    brief:
+      "An office tenant wanted an open floor with enclosed glass meeting rooms. The building was occupied by other tenants, so mechanical work had to happen without disrupting them.",
+    built:
+      "We cleared the floor, installed glazed partitions for the meeting rooms, exposed and painted the ceiling, rebalanced the HVAC and ran new data and AV cabling. Noisy and mechanical work was scheduled after hours.",
+    scope: ["Demolition", "Glazed partitions", "HVAC rebalancing", "Data and AV cabling"],
+    timeline: [
+      { phase: "Demolition", weeks: 4 },
+      { phase: "Mechanical, electrical and data", weeks: 9 },
+      { phase: "Partitions, ceiling and finishes", weeks: 11 },
+      { phase: "Walkthrough and handover", weeks: 2 },
+    ],
   },
 ];
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
+}
+
+export function filterProjects(filter: ProjectFilter): Project[] {
+  if (filter === "all") return projects;
+  if (filter === "residential" || filter === "commercial") return projects.filter((p) => p.sector === filter);
+  return projects.filter((p) => p.tags.includes(filter));
 }

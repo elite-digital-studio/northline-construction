@@ -1,5 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { useState } from "react";
+import { primaryButton } from "@/components/site/cta-buttons";
 import { getProject } from "@/data/projects";
 
 export const Route = createFileRoute("/projects/$slug")({
@@ -9,8 +11,8 @@ export const Route = createFileRoute("/projects/$slug")({
     return { project };
   },
   head: ({ loaderData }) => {
-    const title = loaderData ? `${loaderData.project.title} — Northline (Concept Demo)` : "Project — Northline (Concept Demo)";
-    const description = loaderData?.project.summary ?? "Fictional sample project.";
+    const title = loaderData ? `${loaderData.project.title} — Northline Construction` : "Project — Northline Construction";
+    const description = loaderData ? `${loaderData.project.summary}. ${loaderData.project.neighbourhood}.` : "Project case study.";
     return {
       meta: [
         { title },
@@ -25,65 +27,82 @@ export const Route = createFileRoute("/projects/$slug")({
   },
   notFoundComponent: () => (
     <div className="mx-auto max-w-xl px-4 py-24 text-center">
-      <h1 className="text-3xl font-extrabold uppercase">Project not found</h1>
-      <Link to="/projects" className="mt-6 inline-block font-bold text-primary">Back to projects</Link>
+      <h1 className="text-3xl">Project not found</h1>
+      <Link to="/projects" className="mt-6 inline-flex min-h-11 items-center font-bold underline decoration-primary decoration-2 underline-offset-4">Back to projects</Link>
     </div>
   ),
   errorComponent: () => (
     <div className="mx-auto max-w-xl px-4 py-24 text-center">
-      <h1 className="text-3xl font-extrabold uppercase">This project didn't load</h1>
-      <Link to="/projects" className="mt-6 inline-block font-bold text-primary">Back to projects</Link>
+      <h1 className="text-3xl">This project didn't load</h1>
+      <Link to="/projects" className="mt-6 inline-flex min-h-11 items-center font-bold underline decoration-primary decoration-2 underline-offset-4">Back to projects</Link>
     </div>
   ),
   component: ProjectDetail,
 });
 
+// Each project has one photo; the gallery shows it whole plus two closer crops.
+const views = [
+  { label: "Full view", position: "center", scale: 1 },
+  { label: "Detail, left", position: "left center", scale: 1.8 },
+  { label: "Detail, right", position: "right center", scale: 1.8 },
+] as const;
+
 function ProjectDetail() {
   const { project: p } = Route.useLoaderData();
-  const facts = [
-    ["Sector", p.sector === "residential" ? "Residential" : "Commercial"],
-    ["Type", p.type],
-    ["Location", p.location],
-    ["Completed", String(p.year)],
-    ["Size", p.size],
-    ["Duration", p.duration],
-    ["Budget", p.budget],
-  ];
+  const [viewIndex, setViewIndex] = useState(0);
+  const view = views[viewIndex] ?? views[0];
+  const crop = (v: (typeof views)[number]) => ({ transform: `scale(${v.scale})`, transformOrigin: v.position });
+
   return (
     <article>
-      <div className="relative bg-ink">
-        <img src={p.image} alt={p.title} fetchPriority="high" className="h-[45vh] min-h-72 w-full object-cover opacity-80" />
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink to-transparent">
-          <div className="mx-auto max-w-7xl px-4 pb-8 pt-24 text-ink-foreground sm:px-6">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">Fictional concept project</p>
-            <h1 className="mt-2 text-4xl font-extrabold uppercase md:text-6xl">{p.title}</h1>
-          </div>
+      <header className="blueprint-grid border-b-4 border-primary bg-ink text-ink-foreground">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14">
+          <Link to="/projects" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-ink-muted hover:text-ink-foreground"><ArrowLeft className="size-4" aria-hidden="true" /> All projects</Link>
+          <p className="eyebrow mt-4 text-primary">{p.type} · {p.neighbourhood}</p>
+          <h1 className="mt-4 text-4xl md:text-6xl">{p.title}</h1>
         </div>
-      </div>
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[2fr_1fr]">
+      </header>
+
+      <section aria-label="Photo gallery" className="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
+        <div className="aspect-[16/10] overflow-hidden bg-ink md:aspect-[16/8]">
+          <img src={p.image} alt={`${p.title}: ${view.label.toLowerCase()}`} fetchPriority="high" className="size-full object-cover transition-transform duration-300 motion-reduce:transition-none" style={crop(view)} />
+        </div>
+        <div className="mt-3 grid grid-cols-3 gap-3 sm:max-w-md">
+          {views.map((v, i) => (
+            <button key={v.label} type="button" onClick={() => setViewIndex(i)} aria-pressed={i === viewIndex} aria-label={`Show ${v.label.toLowerCase()}`} className={`aspect-[4/3] overflow-hidden border-4 bg-ink ${i === viewIndex ? "border-primary" : "border-transparent hover:border-foreground"}`}>
+              <img src={p.image} alt="" loading="lazy" className="size-full object-cover" style={crop(v)} />
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-12 sm:px-6 lg:grid-cols-[2fr_1fr]">
         <div>
-          <Link to="/projects" className="inline-flex items-center gap-2 text-sm font-bold text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" /> All projects</Link>
-          <p className="mt-6 text-xl">{p.summary}</p>
-          <h2 className="mt-10 text-2xl font-extrabold uppercase">Scope of work</h2>
+          <h2 className="text-2xl md:text-3xl">The brief</h2>
+          <p className="mt-3 text-lg">{p.brief}</p>
+          <h2 className="mt-10 text-2xl md:text-3xl">What we built</h2>
+          <p className="mt-3 text-lg">{p.built}</p>
+          <h2 className="mt-10 text-2xl md:text-3xl">Scope</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {p.scope.map((s) => (
-              <li key={s} className="flex gap-2 border border-border bg-card p-4"><Check className="size-5 shrink-0 text-primary" aria-hidden="true" />{s}</li>
+              <li key={s} className="flex gap-2 border border-border bg-card p-4"><Check className="size-5 shrink-0" aria-hidden="true" />{s}</li>
             ))}
           </ul>
-          <h2 className="mt-10 text-2xl font-extrabold uppercase">Key challenge</h2>
-          <p className="mt-3 text-muted-foreground">{p.challenge}</p>
         </div>
-        <aside className="h-fit border-t-4 border-primary bg-muted p-6">
-          <h2 className="text-lg font-extrabold uppercase">Project facts</h2>
-          <dl className="mt-4 divide-y divide-border">
-            {facts.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 py-3 text-sm">
-                <dt className="text-muted-foreground">{k}</dt>
-                <dd className="text-right font-semibold">{v}</dd>
-              </div>
+        <aside className="h-fit border-t-4 border-primary bg-card p-6">
+          <h2 className="text-xl">Timeline</h2>
+          <p className="mt-1 font-display text-4xl font-bold">{p.weeks} weeks</p>
+          <ol className="mt-4 divide-y divide-border">
+            {p.timeline.map((t) => (
+              <li key={t.phase} className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 py-3 text-sm">
+                <span>{t.phase}</span>
+                <span className="font-semibold">{t.weeks} {t.weeks === 1 ? "week" : "weeks"}</span>
+              </li>
             ))}
-          </dl>
-          <Link to="/estimate" className="mt-6 block rounded-sm bg-primary px-4 py-3 text-center font-bold text-primary-foreground hover:opacity-90">Estimate a similar project</Link>
+          </ol>
+          <Link to="/quote" search={{ type: p.quoteType }} className={`${primaryButton} mt-6 w-full`}>
+            Start a project like this <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </aside>
       </div>
     </article>

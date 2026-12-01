@@ -2,10 +2,10 @@ import type { ReactNode } from "react";
 
 export function PageHero({ eyebrow, title, children }: { eyebrow: string; title: string; children?: ReactNode }) {
   return (
-    <section className="blueprint-grid bg-ink text-ink-foreground">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-20">
-        <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">{eyebrow}</p>
-        <h1 className="mt-3 max-w-3xl text-4xl font-extrabold uppercase md:text-6xl">{title}</h1>
+    <section className="blueprint-grid border-b-4 border-primary bg-ink text-ink-foreground">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20">
+        <p className="eyebrow text-primary">{eyebrow}</p>
+        <h1 className="mt-4 max-w-4xl text-4xl md:text-6xl">{title}</h1>
         {children && <div className="mt-5 max-w-2xl text-lg text-ink-muted">{children}</div>}
       </div>
     </section>

@@ -10,9 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as EstimateRouteImport } from './routes/estimate'
+import { Route as ProcessRouteImport } from './routes/process'
 import { Route as QuoteRouteImport } from './routes/quote'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as TextBackRouteImport } from './routes/text-back'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 
@@ -21,9 +22,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EstimateRoute = EstimateRouteImport.update({
-  id: '/estimate',
-  path: '/estimate',
+const ProcessRoute = ProcessRouteImport.update({
+  id: '/process',
+  path: '/process',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuoteRoute = QuoteRouteImport.update({
@@ -34,6 +35,11 @@ const QuoteRoute = QuoteRouteImport.update({
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TextBackRoute = TextBackRouteImport.update({
+  id: '/text-back',
+  path: '/text-back',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
@@ -49,26 +55,29 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/estimate': typeof EstimateRoute
+  '/process': typeof ProcessRoute
   '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
+  '/text-back': typeof TextBackRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/estimate': typeof EstimateRoute
+  '/process': typeof ProcessRoute
   '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
+  '/text-back': typeof TextBackRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/projects': typeof ProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/estimate': typeof EstimateRoute
+  '/process': typeof ProcessRoute
   '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
+  '/text-back': typeof TextBackRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/': typeof ProjectsIndexRoute
 }
@@ -76,29 +85,38 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/estimate'
+    | '/process'
     | '/quote'
     | '/services'
+    | '/text-back'
     | '/projects/$slug'
     | '/projects/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/estimate' | '/quote' | '/services' | '/projects/$slug' | '/projects'
+    | '/'
+    | '/process'
+    | '/quote'
+    | '/services'
+    | '/text-back'
+    | '/projects/$slug'
+    | '/projects'
   id:
     | '__root__'
     | '/'
-    | '/estimate'
+    | '/process'
     | '/quote'
     | '/services'
+    | '/text-back'
     | '/projects/$slug'
     | '/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  EstimateRoute: typeof EstimateRoute
+  ProcessRoute: typeof ProcessRoute
   QuoteRoute: typeof QuoteRoute
   ServicesRoute: typeof ServicesRoute
+  TextBackRoute: typeof TextBackRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
@@ -112,11 +130,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/estimate': {
-      id: '/estimate'
-      path: '/estimate'
-      fullPath: '/estimate'
-      preLoaderRoute: typeof EstimateRouteImport
+    '/process': {
+      id: '/process'
+      path: '/process'
+      fullPath: '/process'
+      preLoaderRoute: typeof ProcessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/quote': {
@@ -131,6 +149,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/text-back': {
+      id: '/text-back'
+      path: '/text-back'
+      fullPath: '/text-back'
+      preLoaderRoute: typeof TextBackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/': {
@@ -152,9 +177,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  EstimateRoute: EstimateRoute,
+  ProcessRoute: ProcessRoute,
   QuoteRoute: QuoteRoute,
   ServicesRoute: ServicesRoute,
+  TextBackRoute: TextBackRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
 }

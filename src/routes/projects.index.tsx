@@ -1,41 +1,37 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero, head } from "@/components/site/page-hero";
-import { projects } from "@/data/projects";
-
-const filters = [
-  { id: "all", label: "All" },
-  { id: "residential", label: "Residential" },
-  { id: "commercial", label: "Commercial" },
-] as const;
-type Filter = (typeof filters)[number]["id"];
+import { filterProjects, projectFilters, type ProjectFilter } from "@/data/projects";
 
 export const Route = createFileRoute("/projects/")({
-  validateSearch: (search: Record<string, unknown>): { sector?: Filter } => {
-    const v = search["sector"];
-    return v === "residential" || v === "commercial" ? { sector: v } : {};
+  validateSearch: (search: Record<string, unknown>): { filter?: ProjectFilter } => {
+    // "sector" is the older name of this parameter; keep old links working.
+    const v = search["filter"] ?? search["sector"];
+    const match = projectFilters.find((f) => f.id === v);
+    return match && match.id !== "all" ? { filter: match.id } : {};
   },
-  head: () => head("Projects — Northline Construction (Concept Demo)", "A filterable gallery of fictional residential and commercial construction projects."),
+  head: () => head("Projects — Northline Construction, Edmonton", "Residential and commercial projects in Edmonton and area: kitchens, basements, additions, new homes, office, retail and industrial."),
   component: Projects,
 });
 
 function Projects() {
-  const { sector } = Route.useSearch();
-  const active: Filter = sector ?? "all";
-  const list = active === "all" ? projects : projects.filter((p) => p.sector === active);
+  const { filter } = Route.useSearch();
+  const active: ProjectFilter = filter ?? "all";
+  const list = filterProjects(active);
   return (
     <>
-      <PageHero eyebrow="Portfolio" title="Sample projects">
-        Every project below is a fictional concept with illustrative details.
+      <PageHero eyebrow="Our work" title="Projects">
+        Homes, renovations and commercial spaces across Edmonton and area.
       </PageHero>
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div role="group" aria-label="Filter projects by sector" className="flex flex-wrap gap-2">
-          {filters.map((f) => (
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+        <div role="group" aria-label="Filter projects" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:px-0">
+          {projectFilters.map((f) => (
             <Link
               key={f.id}
               to="/projects"
-              search={f.id === "all" ? {} : { sector: f.id }}
+              search={f.id === "all" ? {} : { filter: f.id }}
+              resetScroll={false}
               aria-pressed={active === f.id}
-              className={`rounded-sm border px-4 py-2 text-sm font-bold transition-colors ${active === f.id ? "border-ink bg-ink text-ink-foreground" : "border-border hover:border-primary"}`}
+              className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap border-2 px-4 text-sm font-bold transition-colors ${active === f.id ? "border-ink bg-ink text-ink-foreground" : "border-border bg-card hover:border-foreground"}`}
             >
               {f.label}
             </Link>
@@ -45,17 +41,14 @@ function Projects() {
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((p) => (
             <li key={p.slug}>
-              <Link to="/projects/$slug" params={{ slug: p.slug }} className="group block h-full border border-border bg-card transition-colors hover:border-primary">
-                <div className="aspect-[4/3] overflow-hidden">
+              <Link to="/projects/$slug" params={{ slug: p.slug }} className="group block h-full border border-border bg-card transition-colors hover:border-foreground">
+                <div className="aspect-[4/3] overflow-hidden bg-ink">
                   <img src={p.image} alt={p.title} loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
-                <div className="p-5">
-                  <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest">
-                    <span className="text-primary">{p.type}</span>
-                    <span className="text-muted-foreground">{p.year}</span>
-                  </div>
-                  <h2 className="mt-2 text-xl font-bold">{p.title}</h2>
-                  <p className="mt-2 text-sm text-muted-foreground">{p.summary}</p>
+                <div className="border-t-4 border-primary p-5">
+                  <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{p.type} · {p.neighbourhood}</p>
+                  <h2 className="mt-2 text-xl">{p.title}</h2>
+                  <p className="mt-2 text-sm text-muted-foreground">{p.summary} · {p.weeks} weeks</p>
                 </div>
               </Link>
             </li>
