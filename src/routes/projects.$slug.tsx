@@ -12,7 +12,7 @@ export const Route = createFileRoute("/projects/$slug")({
   },
   head: ({ loaderData }) => {
     const title = loaderData ? `${loaderData.project.title} — Northline Construction` : "Project — Northline Construction";
-    const description = loaderData ? `${loaderData.project.summary}. ${loaderData.project.neighbourhood}.` : "Project case study.";
+    const description = loaderData ? `${loaderData.project.result} ${loaderData.project.type} in ${loaderData.project.neighbourhood}, ${loaderData.project.weeks} weeks.` : "Project case study.";
     return {
       meta: [
         { title },
@@ -60,12 +60,25 @@ function ProjectDetail() {
           <Link to="/projects" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-ink-muted hover:text-ink-foreground"><ArrowLeft className="size-4" aria-hidden="true" /> All projects</Link>
           <p className="eyebrow mt-4 text-primary">{p.type} · {p.neighbourhood}</p>
           <h1 className="mt-4 text-4xl md:text-6xl">{p.title}</h1>
+          <p className="mt-4 max-w-3xl text-lg text-ink-muted">{p.result}</p>
+          <dl className="mt-8 grid max-w-4xl gap-6 border-t border-ink-foreground/20 pt-6 sm:grid-cols-[1fr_2fr_1fr]">
+            {[
+              { label: "Type of build", value: p.type },
+              { label: "Scope", value: p.summary },
+              { label: "Timeline", value: `${p.weeks} weeks` },
+            ].map((f) => (
+              <div key={f.label}>
+                <dt className="text-xs font-bold uppercase tracking-widest text-ink-muted">{f.label}</dt>
+                <dd className="mt-1 font-semibold">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </header>
 
       <section aria-label="Photo gallery" className="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
         <div className="aspect-[16/10] overflow-hidden bg-ink md:aspect-[16/8]">
-          <img src={p.image} alt={`${p.title}: ${view.label.toLowerCase()}`} fetchPriority="high" className="size-full object-cover transition-transform duration-300 motion-reduce:transition-none" style={crop(view)} />
+          <img src={p.image} alt={`${p.title}: ${view.label.toLowerCase()}`} fetchPriority="high" decoding="async" className="size-full object-cover transition-transform duration-300 motion-reduce:transition-none" style={crop(view)} />
         </div>
         <div className="mt-3 grid grid-cols-3 gap-3 sm:max-w-md">
           {views.map((v, i) => (

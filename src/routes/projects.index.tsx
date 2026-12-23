@@ -9,7 +9,7 @@ export const Route = createFileRoute("/projects/")({
     const match = projectFilters.find((f) => f.id === v);
     return match && match.id !== "all" ? { filter: match.id } : {};
   },
-  head: () => head("Projects — Northline Construction, Edmonton", "Residential and commercial projects in Edmonton and area: kitchens, basements, additions, new homes, office, retail and industrial."),
+  head: () => head("Projects — Northline Construction, Edmonton", "Residential and commercial projects in Edmonton and area, each with its scope, build type and timeline: kitchens, additions, new homes, office, retail and industrial."),
   component: Projects,
 });
 
@@ -43,12 +43,20 @@ function Projects() {
             <li key={p.slug}>
               <Link to="/projects/$slug" params={{ slug: p.slug }} className="group block h-full border border-border bg-card transition-colors hover:border-foreground">
                 <div className="aspect-[4/3] overflow-hidden bg-ink">
-                  <img src={p.image} alt={p.title} loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <img src={p.image} alt={p.title} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div className="border-t-4 border-primary p-5">
-                  <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{p.type} · {p.neighbourhood}</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{p.neighbourhood}</p>
                   <h2 className="mt-2 text-xl">{p.title}</h2>
-                  <p className="mt-2 text-sm text-muted-foreground">{p.summary} · {p.weeks} weeks</p>
+                  <p className="mt-2">{p.result}</p>
+                  <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 border-t border-border pt-4 text-sm">
+                    <dt className="font-bold">Build</dt>
+                    <dd className="text-muted-foreground">{p.type}</dd>
+                    <dt className="font-bold">Scope</dt>
+                    <dd className="text-muted-foreground">{p.summary}</dd>
+                    <dt className="font-bold">Timeline</dt>
+                    <dd className="text-muted-foreground">{p.weeks} weeks</dd>
+                  </dl>
                 </div>
               </Link>
             </li>

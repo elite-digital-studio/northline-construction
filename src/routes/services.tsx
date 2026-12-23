@@ -2,10 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { CtaButtons } from "@/components/site/cta-buttons";
 import { PageHero, head } from "@/components/site/page-hero";
+import { serviceDetails } from "@/data/services";
 import { projectTypes } from "@/lib/quote";
 
 export const Route = createFileRoute("/services")({
-  head: () => head("Services — Northline Construction, Edmonton", "Residential and commercial construction in Edmonton and area: kitchens, bathrooms, basements, additions, new homes, office, retail, restaurant and industrial."),
+  head: () => head("Residential & Commercial Construction Services — Northline, Edmonton", "Kitchens, bathrooms, basements, additions and new homes, plus office, retail, restaurant and industrial fit-outs across Edmonton and area. One crew, a written estimate first."),
   component: Services,
 });
 
@@ -22,9 +23,10 @@ function Services() {
       </PageHero>
       {groups.map((g, gi) => (
         <section key={g.id} id={g.id} className={`scroll-mt-20 ${gi % 2 ? "bg-muted" : ""}`}>
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr]">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1fr_2fr]">
             <div>
-              <h2 className="text-4xl">{g.title}</h2>
+              <p className="eyebrow">{g.id === "residential" ? "For your home" : "For your business"}</p>
+              <h2 className="mt-3 text-4xl">{g.title}</h2>
               <p className="mt-3 text-muted-foreground">{g.intro}</p>
               <ul className="mt-6 space-y-2">
                 {g.points.map((p) => (
@@ -32,18 +34,23 @@ function Services() {
                 ))}
               </ul>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {projectTypes[g.id].map((t) => (
-                <div key={t.id} className="border border-border border-t-4 border-t-primary bg-card p-6">
-                  <h3 className="text-xl">{t.label}</h3>
-                  <p className="mt-2 text-muted-foreground">{t.blurb}</p>
-                </div>
-              ))}
-            </div>
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {projectTypes[g.id].map((t) => {
+                const d = serviceDetails[t.id];
+                return (
+                  <li key={t.id} className="flex flex-col border border-border border-t-4 border-t-primary bg-card p-6">
+                    <d.icon className="size-8" strokeWidth={1.5} aria-hidden="true" />
+                    <h3 className="mt-4 text-xl">{t.label}</h3>
+                    <p className="mt-2 grow">{d.benefit}</p>
+                    <p className="mt-4 border-t border-border pt-3 text-sm text-muted-foreground"><span className="font-semibold text-foreground">Includes:</span> {t.blurb}</p>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
       ))}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
         <h2 className="text-3xl">Have a project in mind?</h2>
         <p className="mt-2 text-muted-foreground">Tell us about it and we'll call to book a site visit.</p>
         <div className="mt-6"><CtaButtons /></div>

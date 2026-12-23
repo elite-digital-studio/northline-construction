@@ -14,4 +14,11 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the estimate calculator and the estimate request as separate pages", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/estimate").at(-1)?.routeId).toBe("/estimate");
+    expect(router.matchRoutes("/quote").at(-1)?.routeId).toBe("/quote");
+  });
 });

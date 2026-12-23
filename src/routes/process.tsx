@@ -5,15 +5,15 @@ import { PageHero, head } from "@/components/site/page-hero";
 import { processSteps } from "@/lib/site";
 
 export const Route = createFileRoute("/process")({
-  head: () => head("Our Process — Northline Construction, Edmonton", "How a project runs with Northline: call, site visit, written estimate, build and walkthrough, with what happens at each step and how long it takes."),
+  head: () => head("Our Process — Northline Construction, Edmonton", "How a project runs with Northline: consultation, written estimate, build and handover, with what happens at each step and how long it takes."),
   component: Process,
 });
 
 function Process() {
   return (
     <>
-      <PageHero eyebrow="Our process" title="Five steps, no surprises">
-        What happens between your first call and the final walkthrough, and how long each step usually takes.
+      <PageHero eyebrow="Our process" title="Four steps, no surprises">
+        What happens between your first call and handover, and how long each step usually takes.
       </PageHero>
       <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
         <ol className="space-y-6">

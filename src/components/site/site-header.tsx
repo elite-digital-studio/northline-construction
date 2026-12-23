@@ -14,6 +14,7 @@ export const navItems = [
 const mobileItems = [
   { to: "/", label: "Home" },
   ...navItems,
+  { to: "/estimate", label: "Estimate calculator" },
   { to: "/text-back", label: "Text-back demo" },
   { to: "/quote", label: "Request an estimate" },
 ] as const;
@@ -32,12 +33,12 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2 sm:gap-4">
-          <a href={site.phoneHref} className="inline-flex min-h-11 items-center gap-2 px-1 text-sm font-bold sm:text-base" aria-label={`Call ${site.phoneDisplay}`}>
+          <a href={site.phoneHref} className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 px-1 text-sm font-bold sm:text-base" aria-label={`Call ${site.phoneDisplay}`}>
             <Phone className="size-4 shrink-0" aria-hidden="true" />
-            <span className="whitespace-nowrap">{site.phoneDisplay}</span>
+            <span className="hidden whitespace-nowrap sm:inline">{site.phoneDisplay}</span>
           </a>
-          <Link to="/quote" className="hidden min-h-11 items-center bg-primary px-4 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90 md:inline-flex">
-            Request an estimate
+          <Link to="/estimate" className="inline-flex min-h-11 items-center whitespace-nowrap bg-primary px-3 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90 sm:px-4">
+            Get an estimate
           </Link>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger className="inline-flex size-11 items-center justify-center border border-foreground lg:hidden" aria-label="Open menu">

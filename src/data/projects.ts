@@ -35,6 +35,8 @@ export interface Project {
   neighbourhood: string;
   weeks: number;
   image: string;
+  /** One-line outcome shown as the caption. */
+  result: string;
   /** One-line scope for cards. */
   summary: string;
   brief: string;
@@ -46,6 +48,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "ridgeline-residence",
+    result: "A two-storey family home on a sloped lot, built from bare ground to move-in.",
     title: "Ridgeline Residence",
     sector: "residential",
     type: "New home",
@@ -70,6 +73,7 @@ export const projects: Project[] = [
   },
   {
     slug: "maple-kitchen-renewal",
+    result: "A closed-off kitchen opened onto the dining room while the family stayed in the house.",
     title: "Maple Street Kitchen Renewal",
     sector: "residential",
     type: "Kitchen renovation",
@@ -93,6 +97,7 @@ export const projects: Project[] = [
   },
   {
     slug: "backyard-addition",
+    result: "A new family room and walkout basement that match the original 1980s roofline.",
     title: "Lakeview Addition & Deck",
     sector: "residential",
     type: "Addition and basement",
@@ -116,6 +121,7 @@ export const projects: Project[] = [
   },
   {
     slug: "eastport-distribution",
+    result: "An empty shell turned into a working distribution floor, with half handed over early.",
     title: "Eastport Distribution Fit-Out",
     sector: "commercial",
     type: "Industrial fit-out",
@@ -139,6 +145,7 @@ export const projects: Project[] = [
   },
   {
     slug: "kingsway-storefront",
+    result: "A street-level unit converted to retail, with the sidewalk kept open during the day.",
     title: "Kingsway Storefront",
     sector: "commercial",
     type: "Retail build-out",
@@ -162,6 +169,7 @@ export const projects: Project[] = [
   },
   {
     slug: "harbourline-offices",
+    result: "An open-plan floor with glass meeting rooms, built without disrupting the other tenants.",
     title: "Harbourline Offices",
     sector: "commercial",
     type: "Office fit-out",
