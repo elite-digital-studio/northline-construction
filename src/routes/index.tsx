@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, Building2, CalendarCheck, Calculator, ChevronDown, Home, MapPin, MessageSquareText, ShieldCheck, Wallet } from "lucide-react";
-import hero from "@/assets/hero.jpg";
+import { BuildTimeline } from "@/components/site/build-timeline";
+import { MaterialLab } from "@/components/site/material-lab";
+import { RevealCompare } from "@/components/site/reveal-compare";
 import { faqs } from "@/data/faqs";
-import { projects } from "@/data/projects";
+import { projects, WORKSHOP_SLUG } from "@/data/projects";
 import { serviceDetails } from "@/data/services";
 import { primaryButton } from "@/components/site/cta-buttons";
 import { head } from "@/components/site/page-hero";
@@ -10,7 +12,7 @@ import { projectTypes } from "@/lib/quote";
 import { processSteps, site } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
-  head: () => head("Edmonton Home & Commercial Builder — Northline Construction", "Kitchens, basements, additions, new homes and commercial fit-outs in Edmonton and area. Get a ballpark price in a minute, then a written estimate before work starts."),
+  head: () => head("Northline Construction — From Plan to Built in Edmonton", "Residential and commercial construction in Edmonton and area. Follow one workshop from blueprint to handover, explore its materials and estimate your own project."),
   component: Index,
 });
 
@@ -40,26 +42,23 @@ function Index() {
   const featured = projects.slice(0, 3);
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
-        <img src={hero} alt="Steel-frame building under construction at dusk with cranes" className="absolute inset-0 -z-10 size-full object-cover opacity-45" fetchPriority="high" width={1600} height={900} />
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/85 to-ink/30" aria-hidden="true" />
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-32">
+      <section className="blueprint-grid border-b-4 border-primary bg-ink text-ink-foreground">
+        <div className="mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 md:pb-16 md:pt-14">
           <p className="eyebrow text-primary">Residential · Commercial · Edmonton</p>
-          <h1 className="mt-6 max-w-4xl text-5xl leading-none md:text-7xl">
-            Quality builds.<br />Delivered on time.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-ink-muted">
-            Homes, renovations and commercial spaces built by one accountable crew, to a written scope, price and schedule you approve before any work starts.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/estimate" className={primaryButton}>
-              <Calculator className="size-5" aria-hidden="true" /> Start your estimate
-            </Link>
-            <Link to="/projects" className="inline-flex min-h-12 items-center justify-center gap-2 border-2 border-ink-foreground/60 px-6 py-3 font-bold transition-colors hover:bg-ink-foreground/10">
-              View our work
-            </Link>
+          <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-10">
+            <h1 className="display-hero whitespace-nowrap">From plan<br />to built.</h1>
+            <div className="lg:pb-3">
+              <p className="max-w-md text-lg text-ink-muted">
+                One accountable crew takes your project from the first drawing to the final walkthrough. Drag the line to see a workshop we built go from blueprint to finished.
+              </p>
+              <Link to="/projects" className={`${primaryButton} mt-6`}>
+                Explore the projects <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-          <p className="mt-4 text-sm text-ink-muted">A ballpark price range in four quick steps. No contact details needed.</p>
+          <div className="mt-8 md:mt-10">
+            <RevealCompare />
+          </div>
         </div>
       </section>
 
@@ -77,6 +76,31 @@ function Index() {
             ))}
           </ul>
           <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Sample details for this demo</p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow">The build story</p>
+            <h2 className="mt-3 text-4xl md:text-5xl">Four phases, one building</h2>
+            <p className="mt-3 max-w-2xl text-muted-foreground">The same workshop at each phase of its build, and the decision that shaped it.</p>
+          </div>
+          <Link to="/process" className={textLink}>How a project runs <ArrowRight className="size-4" aria-hidden="true" /></Link>
+        </div>
+        <div className="mt-10"><BuildTimeline /></div>
+      </section>
+
+      <section className="bg-muted">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">Material lab</p>
+              <h2 className="mt-3 text-4xl md:text-5xl">Timber, steel and glass</h2>
+            </div>
+            <Link to="/projects/$slug" params={{ slug: WORKSHOP_SLUG }} className={textLink}>The workshop case study <ArrowRight className="size-4" aria-hidden="true" /></Link>
+          </div>
+          <div className="mt-10"><MaterialLab headingLevel={3} /></div>
         </div>
       </section>
 
@@ -139,7 +163,7 @@ function Index() {
           </div>
           <Link to="/process" className={textLink}>Our process in detail <ArrowRight className="size-4" aria-hidden="true" /></Link>
         </div>
-        <ol className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
           {processSteps.map((s, i) => (
             <li key={s.title} className="border-t-4 border-primary pt-5">
               <span className="font-display text-4xl font-bold text-muted-foreground" aria-hidden="true">0{i + 1}</span>
@@ -148,6 +172,21 @@ function Index() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className="blueprint-grid bg-ink text-ink-foreground">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-16 sm:px-6 md:flex-row md:items-center">
+          <div className="flex gap-5">
+            <Calculator className="mt-1 hidden size-12 shrink-0 text-primary sm:block" aria-hidden="true" />
+            <div>
+              <h2 className="text-3xl md:text-4xl">What would yours cost?</h2>
+              <p className="mt-2 max-w-xl text-ink-muted">Pick a project type, size and finish to see a price range straight away, with the maths shown.</p>
+            </div>
+          </div>
+          <Link to="/estimate" className={`${primaryButton} shrink-0`}>
+            Open the estimate calculator <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
       </section>
 
       <section className="blueprint-grid bg-ink text-ink-foreground">

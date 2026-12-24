@@ -4,6 +4,12 @@ import warehouse from "@/assets/p-warehouse.jpg";
 import retail from "@/assets/p-retail.jpg";
 import office from "@/assets/p-office.jpg";
 import addition from "@/assets/p-addition.jpg";
+import workshop from "@/assets/w-built.jpg";
+import workshopFraming from "@/assets/w-stage-framing.jpg";
+import workshopGlulam from "@/assets/w-detail-glulam.jpg";
+import workshopSteel from "@/assets/w-detail-steel.jpg";
+import workshopGlass from "@/assets/w-detail-glass.jpg";
+import type { FinishId } from "@/lib/estimate";
 
 export type Sector = "residential" | "commercial";
 
@@ -37,6 +43,11 @@ export interface Project {
   image: string;
   /** One-line outcome shown as the caption. */
   result: string;
+  /** Extra photos for the detail page. Without them the page shows crops of `image`. */
+  gallery?: { src: string; label: string }[];
+  materials: string[];
+  /** Prefill for "Estimate a similar project" on /estimate; the type is `quoteType`. */
+  estimate: { area: number; finish: FinishId };
   /** One-line scope for cards. */
   summary: string;
   brief: string;
@@ -45,7 +56,42 @@ export interface Project {
   timeline: { phase: string; weeks: number }[];
 }
 
+export const WORKSHOP_SLUG = "mistatim-timber-workshop";
+
 export const projects: Project[] = [
+  {
+    slug: WORKSHOP_SLUG,
+    result: "A daylight-filled workshop with exposed timber frames and steel connections.",
+    title: "Mistatim Timber Workshop",
+    sector: "commercial",
+    type: "Timber and steel workshop",
+    tags: ["industrial"],
+    quoteType: "industrial",
+    estimate: { area: 2400, finish: "standard" },
+    materials: ["Glulam spruce portal frames", "Blackened steel connection plates", "Triple-glazed gable bay", "Brushed steel standing-seam cladding", "Polished concrete slab"],
+    neighbourhood: "Mistatim Industrial, Edmonton",
+    weeks: 28,
+    image: workshop,
+    gallery: [
+      { src: workshop, label: "Finished exterior" },
+      { src: workshopFraming, label: "Frame going up" },
+      { src: workshopGlulam, label: "Glulam column" },
+      { src: workshopSteel, label: "Steel connection" },
+      { src: workshopGlass, label: "Glazed bay" },
+    ],
+    summary: "2,400 sq ft workshop with an exposed glulam frame, steel connections and a glazed gable",
+    brief:
+      "A small fabrication shop wanted a 2,400 sq ft workshop that felt warm to work in, with daylight on the benches and a wide side door for deliveries. The structure was to stay visible inside rather than be covered up.",
+    built:
+      "We poured the slab with anchor bolts cast in at every column, raised glulam portal frames joined with blackened steel plates, then closed the building in with a dark metal roof, brushed steel cladding and a full-height glazed gable.",
+    scope: ["Slab and foundations", "Glulam frame and steel connections", "Roof, cladding and sliding door", "Glazed gable bay", "Electrical, lighting and heating"],
+    timeline: [
+      { phase: "Foundation", weeks: 5 },
+      { phase: "Framing", weeks: 7 },
+      { phase: "Enclosure", weeks: 10 },
+      { phase: "Handover", weeks: 6 },
+    ],
+  },
   {
     slug: "ridgeline-residence",
     result: "A two-storey family home on a sloped lot, built from bare ground to move-in.",
@@ -54,6 +100,8 @@ export const projects: Project[] = [
     type: "New home",
     tags: ["new-homes"],
     quoteType: "new-home",
+    estimate: { area: 3200, finish: "premium" },
+    materials: ["Wood-frame structure", "Charcoal fibre-cement cladding", "Cedar entry accents", "Triple-glazed windows"],
     neighbourhood: "Windermere, Edmonton",
     weeks: 48,
     image: home,
@@ -79,6 +127,8 @@ export const projects: Project[] = [
     type: "Kitchen renovation",
     tags: ["kitchens"],
     quoteType: "kitchen",
+    estimate: { area: 220, finish: "premium" },
+    materials: ["Engineered structural beam", "Custom millwork", "Cast concrete counters", "Matte black fixtures"],
     neighbourhood: "Glenora, Edmonton",
     weeks: 9,
     image: kitchen,
@@ -103,6 +153,8 @@ export const projects: Project[] = [
     type: "Addition and basement",
     tags: ["additions", "basements"],
     quoteType: "addition",
+    estimate: { area: 900, finish: "standard" },
+    materials: ["Concrete footings", "Wood framing", "Asphalt shingles matched to the existing roof", "Composite decking"],
     neighbourhood: "Sherwood Park",
     weeks: 22,
     image: addition,
@@ -127,6 +179,8 @@ export const projects: Project[] = [
     type: "Industrial fit-out",
     tags: ["industrial"],
     quoteType: "industrial",
+    estimate: { area: 12000, finish: "standard" },
+    materials: ["Structural steel mezzanine", "Hydraulic dock levellers", "Sprinkler and fire protection", "Polished concrete slab"],
     neighbourhood: "Northwest Industrial, Edmonton",
     weeks: 30,
     image: warehouse,
@@ -151,6 +205,8 @@ export const projects: Project[] = [
     type: "Retail build-out",
     tags: ["retail"],
     quoteType: "retail",
+    estimate: { area: 2800, finish: "standard" },
+    materials: ["Aluminium curtain wall", "Tempered glass", "Concrete entry ramp", "LED track lighting"],
     neighbourhood: "Kingsway, Edmonton",
     weeks: 17,
     image: retail,
@@ -175,6 +231,8 @@ export const projects: Project[] = [
     type: "Office fit-out",
     tags: ["office"],
     quoteType: "office",
+    estimate: { area: 6500, finish: "premium" },
+    materials: ["Glazed partitions", "Painted exposed ceiling", "Rebalanced HVAC ductwork", "Data and AV cabling"],
     neighbourhood: "Downtown Edmonton",
     weeks: 26,
     image: office,

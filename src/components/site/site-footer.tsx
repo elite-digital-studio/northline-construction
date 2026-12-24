@@ -6,6 +6,7 @@ const links = [
   { to: "/services", label: "Services" },
   { to: "/projects", label: "Projects" },
   { to: "/process", label: "Our process" },
+  { to: "/materials", label: "Material lab" },
   { to: "/estimate", label: "Estimate calculator" },
   { to: "/text-back", label: "Text-back demo" },
   { to: "/quote", label: "Request an estimate" },
@@ -13,7 +14,7 @@ const links = [
 
 export function SiteFooter() {
   return (
-    <footer className="bg-ink text-ink-foreground">
+    <footer className="bg-ink text-ink-foreground print:hidden">
       <div className="h-2 bg-primary" aria-hidden="true" />
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div>
@@ -35,7 +36,9 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-sidebar-border px-4 py-4 text-center text-xs text-ink-muted">
-        Portfolio demo by Elite Digital Studio. Northline Construction is not a real business.
+        Portfolio demo by{" "}
+        <a href={site.studioUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-ink-foreground underline decoration-primary decoration-2 underline-offset-4 hover:text-primary">Elite Digital Studio</a>
+        . Northline Construction is not a real business.
       </div>
       <div className="h-16 md:hidden" aria-hidden="true" />
     </footer>

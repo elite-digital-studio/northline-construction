@@ -132,7 +132,7 @@ function RootComponent() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-primary focus:px-4 focus:py-2 focus:font-bold focus:text-primary-foreground">
         Skip to content
       </a>
-      <div role="note" className="bg-primary px-4 py-1.5 text-center text-xs font-semibold text-primary-foreground">
+      <div role="note" className="bg-primary px-4 print:hidden py-1.5 text-center text-xs font-semibold text-primary-foreground">
         Portfolio demo by Elite Digital Studio. Northline Construction is not a real business; nothing is sent or stored.
       </div>
       <SiteHeader />

@@ -2,7 +2,9 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useState } from "react";
 import { primaryButton } from "@/components/site/cta-buttons";
-import { getProject } from "@/data/projects";
+import { getProject, WORKSHOP_SLUG } from "@/data/projects";
+
+const outlineButton = "inline-flex min-h-12 items-center justify-center gap-2 border-2 border-foreground px-5 py-3 font-bold transition-colors hover:bg-foreground hover:text-background";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: ({ params }) => {
@@ -50,8 +52,12 @@ const views = [
 function ProjectDetail() {
   const { project: p } = Route.useLoaderData();
   const [viewIndex, setViewIndex] = useState(0);
-  const view = views[viewIndex] ?? views[0];
   const crop = (v: (typeof views)[number]) => ({ transform: `scale(${v.scale})`, transformOrigin: v.position });
+  const shots = p.gallery
+    ? p.gallery.map((g) => ({ src: g.src, label: g.label, style: {} }))
+    : views.map((v) => ({ src: p.image, label: v.label, style: crop(v) }));
+  const shot = shots[viewIndex] ?? shots[0];
+  const isWorkshop = p.slug === WORKSHOP_SLUG;
 
   return (
     <article>
@@ -78,12 +84,12 @@ function ProjectDetail() {
 
       <section aria-label="Photo gallery" className="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
         <div className="aspect-[16/10] overflow-hidden bg-ink md:aspect-[16/8]">
-          <img src={p.image} alt={`${p.title}: ${view.label.toLowerCase()}`} fetchPriority="high" decoding="async" className="size-full object-cover transition-transform duration-300 motion-reduce:transition-none" style={crop(view)} />
+          {shot && <img src={shot.src} alt={`${p.title}: ${shot.label.toLowerCase()}`} fetchPriority="high" decoding="async" data-testid="gallery-main" className="size-full object-cover transition-transform duration-300 motion-reduce:transition-none" style={shot.style} />}
         </div>
-        <div className="mt-3 grid grid-cols-3 gap-3 sm:max-w-md">
-          {views.map((v, i) => (
+        <div className={`mt-3 grid gap-3 ${shots.length > 3 ? "grid-cols-3 sm:max-w-2xl sm:grid-cols-5" : "grid-cols-3 sm:max-w-md"}`}>
+          {shots.map((v, i) => (
             <button key={v.label} type="button" onClick={() => setViewIndex(i)} aria-pressed={i === viewIndex} aria-label={`Show ${v.label.toLowerCase()}`} className={`aspect-[4/3] overflow-hidden border-4 bg-ink ${i === viewIndex ? "border-primary" : "border-transparent hover:border-foreground"}`}>
-              <img src={p.image} alt="" loading="lazy" className="size-full object-cover" style={crop(v)} />
+              <img src={v.src} alt="" loading="lazy" className="size-full object-cover" style={v.style} />
             </button>
           ))}
         </div>
@@ -101,6 +107,18 @@ function ProjectDetail() {
               <li key={s} className="flex gap-2 border border-border bg-card p-4"><Check className="size-5 shrink-0" aria-hidden="true" />{s}</li>
             ))}
           </ul>
+          <h2 className="mt-10 text-2xl md:text-3xl">Materials</h2>
+          <ul className="mt-4 flex flex-wrap gap-2" data-testid="project-materials">
+            {p.materials.map((m) => (
+              <li key={m} className="border border-border border-l-4 border-l-timber bg-card px-3 py-2 text-sm font-semibold">{m}</li>
+            ))}
+          </ul>
+          {isWorkshop && (
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link to="/process" className={outlineButton}>See the build phases <ArrowRight className="size-4" aria-hidden="true" /></Link>
+              <Link to="/materials" className={outlineButton}>Open the material lab <ArrowRight className="size-4" aria-hidden="true" /></Link>
+            </div>
+          )}
         </div>
         <aside className="h-fit border-t-4 border-primary bg-card p-6">
           <h2 className="text-xl">Timeline</h2>
@@ -113,8 +131,11 @@ function ProjectDetail() {
               </li>
             ))}
           </ol>
-          <Link to="/quote" search={{ type: p.quoteType }} className={`${primaryButton} mt-6 w-full`}>
-            Start a project like this <ArrowRight className="size-4" aria-hidden="true" />
+          <Link to="/estimate" search={{ type: p.quoteType, area: p.estimate.area, finish: p.estimate.finish, project: p.slug }} className={`${primaryButton} mt-6 w-full`}>
+            Estimate a similar project <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+          <Link to="/quote" search={{ type: p.quoteType }} className="mt-2 inline-flex min-h-11 w-full items-center justify-center text-sm font-bold underline decoration-primary decoration-2 underline-offset-4">
+            Start a project like this
           </Link>
         </aside>
       </div>
