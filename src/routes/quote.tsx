@@ -5,7 +5,8 @@ import { PageHero, head } from "@/components/site/page-hero";
 import { primaryButton } from "@/components/site/cta-buttons";
 import { SAMPLE_PRICE_NOTE } from "@/components/site/estimate-breakdown";
 import { getProject } from "@/data/projects";
-import { estimateFromSearch, formatRange, parseEstimateSearch } from "@/lib/estimate";
+import { estimateFromSearch, formatRange } from "@/lib/estimate";
+import { quoteEstimate, validateQuoteSearch } from "@/lib/estimate-handoff";
 import {
   allProjectTypes, CONFIRMATION, emptyQuote, MAX_DESCRIPTION, projectTypes, sectors, startForTimeline, startOptions, STEP_COUNT, stepOfField, validateStep,
   type QuoteErrors, type QuoteField, type QuoteFields,
@@ -13,7 +14,7 @@ import {
 
 export const Route = createFileRoute("/quote")({
   // Takes ?type=… on its own (older links) or a whole estimate carried from /brief.
-  validateSearch: parseEstimateSearch,
+  validateSearch: validateQuoteSearch,
   head: () => head("Request an Estimate — Northline Construction, Edmonton", "Tell us about your project in four short steps: project type, target timeline, a short description and a review."),
   component: Quote,
 });
@@ -43,8 +44,7 @@ function Quote() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
-  // The carried estimate only applies while the project type still matches it.
-  const estimate = carried && carried.type.id === fields.typeId ? carried : null;
+  const estimate = quoteEstimate(search, fields);
 
   const set = (key: QuoteField, value: string) => {
     setFields((f) => ({ ...f, [key]: value }));
@@ -131,7 +131,7 @@ function Quote() {
     { label: "Target timeline", value: fields.start || "Not chosen", step: 1 },
     { label: "Description", value: fields.description.trim() || "Not written", step: 2 },
   ];
-  const estimateLine = estimate && `${estimate.area.toLocaleString("en-CA")} sq ft · ${estimate.finish.label} finish · ${formatRange(estimate)}`;
+  const estimateLine = estimate && `${estimate.area.toLocaleString("en-CA")} sq ft · ${estimate.finish.label} finish · ${estimate.timeline.label} timeline · ${estimate.extras.map((x) => x.label).join(", ") || "No extras"} · ${formatRange(estimate)}`;
 
   return (
     <>
@@ -139,13 +139,23 @@ function Quote() {
         Four short steps: what you're building, when, and a few words about it. No contact details needed.
       </PageHero>
       <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-        {estimate && !done && (
-          <div className="mb-8 border-l-4 border-primary bg-card p-4 sm:p-5" data-testid="carried-estimate">
+        {carried && !done && (
+          <aside aria-label="Calculator details" className="mb-8 border-l-4 border-primary bg-card p-4 sm:p-5" data-testid="carried-estimate">
             <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">From your estimate{reference ? `, based on ${reference.title}` : ""}</p>
-            <p className="mt-1 font-semibold">{estimate.type.label} · {estimateLine}</p>
+            <h2 className="mt-2 text-2xl">Review your calculator details</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Your project type is filled in below. Size, finish, extras and calculator timeline are carried forward; the range updates if you change the project type.</p>
+            <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div><dt className="font-bold">Project type</dt><dd>{estimate?.type.label ?? "Choose a project type below"}</dd></div>
+              <div><dt className="font-bold">Size</dt><dd>{carried.area.toLocaleString("en-CA")} sq ft</dd></div>
+              <div><dt className="font-bold">Finish</dt><dd>{carried.finish.label}</dd></div>
+              <div><dt className="font-bold">Calculator timeline</dt><dd>{carried.timeline.label}</dd></div>
+              <div className="sm:col-span-2"><dt className="font-bold">Extras</dt><dd>{carried.extras.map((x) => x.label).join(", ") || "None"}</dd></div>
+              <div className="sm:col-span-2"><dt className="font-bold">Sample estimate · CAD, before tax</dt><dd data-testid="quote-estimate-range" aria-live="polite" className="mt-1 text-2xl font-bold">{estimate ? formatRange(estimate) : "Choose a project type below to update the range."}</dd></div>
+            </dl>
+            <p className="mt-4 text-sm text-muted-foreground">The target start below is prefilled from your calculator timeline; change it if needed.</p>
             <p className="mt-1 text-sm text-muted-foreground">{SAMPLE_PRICE_NOTE}</p>
             <Link to="/brief" search={search} className="mt-1 inline-flex min-h-11 items-center text-sm font-bold underline decoration-primary decoration-2 underline-offset-4">Back to the project brief</Link>
-          </div>
+          </aside>
         )}
 
         {done ? (
@@ -231,8 +241,8 @@ function Quote() {
             </div>
 
             <div className="mt-10 flex justify-between gap-3 border-t border-border pt-6">
-              <button type="button" onClick={() => goTo(step - 1)} disabled={step === 0} className={`${outline} disabled:border-border disabled:text-muted-foreground disabled:hover:bg-transparent`}>Back</button>
-              <button type="submit" className={primaryButton}>{step === STEP_COUNT - 1 ? "Complete inquiry" : "Next"}</button>
+              <button type="button" onClick={() => goTo(step - 1)} disabled={step === 0} className={`${outline} scroll-mb-24 md:scroll-mb-0 disabled:border-border disabled:text-muted-foreground disabled:hover:bg-transparent`}>Back</button>
+              <button type="submit" className={`${primaryButton} scroll-mb-24 md:scroll-mb-0`}>{step === STEP_COUNT - 1 ? "Complete inquiry" : "Next"}</button>
             </div>
           </form>
         )}

@@ -39,3 +39,5 @@ use the editor.
 - Estimate rates, factors, extras and rounding live in src/lib/estimate.ts (tested in src/test/estimate.test.ts). Why: one tested source for every price shown.
 - An estimate travels between /estimate, /brief and /quote as URL search params read by parseEstimateSearch; no browser storage. Why: links and refreshes keep working and nothing is stored.
 - The featured workshop's images and copy (reveal, build phases, hotspots, finishes) live in src/data/workshop.ts; the home, process and materials pages share the components that read it. Why: one building shown consistently.
+
+- Calculator handoffs are normalized in src/lib/estimate-handoff.ts, accepting current brief search params and legacy nested estimate links; prices are recomputed from the shared rates. Why: saved links survive updates without stale or supplied prices.

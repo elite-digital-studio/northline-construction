@@ -182,9 +182,14 @@ function EstimateCalculator() {
               )}
             </div>
             <p className="mt-5 border-l-4 border-primary pl-3 text-sm text-ink-muted">{SAMPLE_PRICE_NOTE}</p>
-            <button type="button" onClick={toBrief} className={`${primaryButton} mt-6 w-full`}>
+            <button type="button" onClick={toBrief} className={`${primaryButton} mt-6 w-full scroll-mb-24 md:scroll-mb-0`}>
               Create project brief <ArrowRight className="size-4" aria-hidden="true" />
             </button>
+            {estimate && (
+              <Link to="/quote" search={{ type: typeId, area: estimate.area, finish, timeline, extras: chosen }} className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 text-center font-bold underline decoration-primary decoration-2 underline-offset-4 scroll-mb-24 md:scroll-mb-0">
+                Continue to request an estimate <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+              </Link>
+            )}
           </aside>
         </div>
       </section>

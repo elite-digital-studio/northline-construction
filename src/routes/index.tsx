@@ -54,6 +54,12 @@ function Index() {
               <Link to="/projects" className={`${primaryButton} mt-6`}>
                 Explore the projects <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
+              <p className="mt-5 text-ink-muted">
+                Just want a ballpark?{" "}
+                <Link to="/estimate" className="inline-flex min-h-11 items-center gap-2 font-bold text-ink-foreground underline decoration-primary decoration-2 underline-offset-4 hover:text-primary">
+                  Try the instant estimate calculator <Calculator className="size-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </p>
             </div>
           </div>
           <div className="mt-8 md:mt-10">
