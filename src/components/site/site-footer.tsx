@@ -8,7 +8,6 @@ const links = [
   { to: "/process", label: "Our process" },
   { to: "/materials", label: "Material lab" },
   { to: "/estimate", label: "Estimate calculator" },
-  { to: "/text-back", label: "Text-back demo" },
   { to: "/quote", label: "Request an estimate" },
 ] as const;
 

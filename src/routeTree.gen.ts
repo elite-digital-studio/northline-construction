@@ -16,7 +16,6 @@ import { Route as MaterialsRouteImport } from './routes/materials'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as QuoteRouteImport } from './routes/quote'
 import { Route as ServicesRouteImport } from './routes/services'
-import { Route as TextBackRouteImport } from './routes/text-back'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 
@@ -55,11 +54,6 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TextBackRoute = TextBackRouteImport.update({
-  id: '/text-back',
-  path: '/text-back',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   id: '/projects/',
   path: '/projects/',
@@ -79,7 +73,6 @@ export interface FileRoutesByFullPath {
   '/process': typeof ProcessRoute
   '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
-  '/text-back': typeof TextBackRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/': typeof ProjectsIndexRoute
 }
@@ -91,7 +84,6 @@ export interface FileRoutesByTo {
   '/process': typeof ProcessRoute
   '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
-  '/text-back': typeof TextBackRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/projects': typeof ProjectsIndexRoute
 }
@@ -104,7 +96,6 @@ export interface FileRoutesById {
   '/process': typeof ProcessRoute
   '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
-  '/text-back': typeof TextBackRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/': typeof ProjectsIndexRoute
 }
@@ -118,7 +109,6 @@ export interface FileRouteTypes {
     | '/process'
     | '/quote'
     | '/services'
-    | '/text-back'
     | '/projects/$slug'
     | '/projects/'
   fileRoutesByTo: FileRoutesByTo
@@ -130,7 +120,6 @@ export interface FileRouteTypes {
     | '/process'
     | '/quote'
     | '/services'
-    | '/text-back'
     | '/projects/$slug'
     | '/projects'
   id:
@@ -142,7 +131,6 @@ export interface FileRouteTypes {
     | '/process'
     | '/quote'
     | '/services'
-    | '/text-back'
     | '/projects/$slug'
     | '/projects/'
   fileRoutesById: FileRoutesById
@@ -155,7 +143,6 @@ export interface RootRouteChildren {
   ProcessRoute: typeof ProcessRoute
   QuoteRoute: typeof QuoteRoute
   ServicesRoute: typeof ServicesRoute
-  TextBackRoute: typeof TextBackRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
@@ -211,13 +198,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/text-back': {
-      id: '/text-back'
-      path: '/text-back'
-      fullPath: '/text-back'
-      preLoaderRoute: typeof TextBackRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/projects/': {
       id: '/projects/'
       path: '/projects'
@@ -243,7 +223,6 @@ const rootRouteChildren: RootRouteChildren = {
   ProcessRoute: ProcessRoute,
   QuoteRoute: QuoteRoute,
   ServicesRoute: ServicesRoute,
-  TextBackRoute: TextBackRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
 }

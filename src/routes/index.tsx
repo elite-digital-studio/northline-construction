@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, Building2, CalendarCheck, Calculator, ChevronDown, Home, MapPin, MessageSquareText, ShieldCheck, Wallet } from "lucide-react";
+import { ArrowRight, BadgeCheck, Building2, CalendarCheck, Calculator, ChevronDown, Home, MapPin, ShieldCheck, Wallet } from "lucide-react";
 import { BuildTimeline } from "@/components/site/build-timeline";
 import { MaterialLab } from "@/components/site/material-lab";
 import { RevealCompare } from "@/components/site/reveal-compare";
@@ -191,21 +191,6 @@ function Index() {
           </div>
           <Link to="/estimate" className={`${primaryButton} shrink-0`}>
             Open the estimate calculator <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-
-      <section className="blueprint-grid bg-ink text-ink-foreground">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-16 sm:px-6 md:flex-row md:items-center">
-          <div className="flex gap-5">
-            <MessageSquareText className="mt-1 hidden size-12 shrink-0 text-primary sm:block" aria-hidden="true" />
-            <div>
-              <h2 className="text-3xl md:text-4xl">Missed our call? We'll text you back.</h2>
-              <p className="mt-2 max-w-xl text-ink-muted">When we're on a job site and can't pick up, you get a text within seconds so your project doesn't wait.</p>
-            </div>
-          </div>
-          <Link to="/text-back" className={`${primaryButton} shrink-0`}>
-            See how it works <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
       </section>

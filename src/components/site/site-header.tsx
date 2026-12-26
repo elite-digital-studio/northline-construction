@@ -16,7 +16,6 @@ export const navItems = [
 const mobileItems = [
   { to: "/", label: "Home" },
   ...navItems,
-  { to: "/text-back", label: "Text-back demo" },
   { to: "/quote", label: "Request an estimate" },
 ] as const;
 

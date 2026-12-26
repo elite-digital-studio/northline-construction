@@ -30,10 +30,10 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Northline demo
-- Portfolio demo with no backend: forms, photo thumbnails and the text-back chat stay in browser memory; nothing is sent, uploaded or stored. Why: client requirement for an honest showcase.
+- Portfolio demo with no backend: forms and photo thumbnails stay in browser memory; nothing is sent, uploaded or stored. Why: client requirement for an honest showcase.
 - Demo disclaimers live only in the root banner and the footer line; page copy carries none beyond short "Sample" tags on made-up proof (trust strip, reviews, FAQ answers, calculator prices). Why: user wants one of each, with invented proof still labelled.
 - Brand constants (phone, email, service areas, process steps) live in src/lib/site.ts; pages read them from there. Why: one source for contact details.
-- Inquiry-form options and per-step validation live in src/lib/quote.ts (tested in src/test/quote.test.ts); the text-back script and state live in src/lib/text-back.ts (tested in src/test/text-back.test.ts); the calculator's sample rates and maths live in src/lib/estimate.ts (tested in src/test/estimate.test.ts). Why: rules stay testable without rendering.
+- Inquiry-form options and per-step validation live in src/lib/quote.ts (tested in src/test/quote.test.ts); the calculator's sample rates and maths live in src/lib/estimate.ts (tested in src/test/estimate.test.ts). Why: rules stay testable without rendering.
 - Project content is static in src/data/projects.ts; service icons and benefit lines in src/data/services.ts; FAQ in src/data/faqs.ts. Why: demo content needs no database.
 - Amber (primary) is a background or rule colour on light surfaces, never text; use text-primary only inside dark (bg-ink) bands. Why: WCAG AA contrast.
 - Estimate rates, factors, extras and rounding live in src/lib/estimate.ts (tested in src/test/estimate.test.ts). Why: one tested source for every price shown.
@@ -41,3 +41,4 @@ use the editor.
 - The featured workshop's images and copy (reveal, build phases, hotspots, finishes) live in src/data/workshop.ts; the home, process and materials pages share the components that read it. Why: one building shown consistently.
 
 - Calculator handoffs are normalized in src/lib/estimate-handoff.ts, accepting current brief search params and legacy nested estimate links; prices are recomputed from the shared rates. Why: saved links survive updates without stale or supplied prices.
+- No missed-call text-back page or MissZero mention on this demo (removed Dec 26, 2026). Why: owner decision; the studio no longer offers MissZero.
